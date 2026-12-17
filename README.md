@@ -1,7 +1,7 @@
 # Account Notifications for Mailspring
 
 [![Tests](https://github.com/deprim/mailspring-account-notifications/actions/workflows/tests.yml/badge.svg)](https://github.com/deprim/mailspring-account-notifications/actions/workflows/tests.yml)
-[![Release](https://img.shields.io/github/v/release/deprim/mailspring-account-notifications)](https://github.com/deprim/mailspring-account-notifications/releases/latest)
+[![Release](https://img.shields.io/badge/release-v1.0.2-blue)](https://github.com/deprim/mailspring-account-notifications/releases/latest)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE.md)
 
 [Download the latest release](https://github.com/deprim/mailspring-account-notifications/releases/latest) · [Report an issue](https://github.com/deprim/mailspring-account-notifications/issues)
