@@ -8,7 +8,9 @@
 
 Choose which mail accounts can show **new-mail desktop notifications and play new-mail sounds**. The plugin UI is entirely in English.
 
-Designed for **Linux and macOS**, with no platform-specific executables, background server, network requests or MCP connection. Uses Mailspring's own native notifications, click handling, summaries and supported notification actions.
+Designed for **Linux, macOS and Windows**, with no platform-specific executables, background server, network requests or MCP connection. Uses Mailspring's own native notifications, click handling, summaries and supported notification actions.
+
+**Tested on Linux (Mailspring 2.0.2, Flatpak). macOS and Windows are expected to work but have not been tested in a live client.**
 
 ## Install
 
@@ -35,6 +37,7 @@ This directory-based installer was verified in the installed Mailspring 2.0.2 so
    | Linux | `~/.config/Mailspring/packages/account-notifications/` |
    | Linux (Flatpak) | `~/.var/app/com.getmailspring.Mailspring/config/Mailspring/packages/account-notifications/` |
    | macOS | `~/Library/Application Support/Mailspring/packages/account-notifications/` |
+   | Windows | `%APPDATA%\Mailspring\packages\account-notifications\` |
 
    The resulting layout must be `packages/account-notifications/package.json` and `packages/account-notifications/lib/main.js`, without a second nested `account-notifications` folder. If updating an earlier copy, replace its folder while Mailspring is closed.
 
@@ -46,13 +49,7 @@ This directory-based installer was verified in the installed Mailspring 2.0.2 so
 
 **No `npm install`, build step or MCP token is required to use the plugin.** Its production files use React already provided by Mailspring. Development dependencies are only for running tests outside Mailspring.
 
-## Version 1.0.2
-
-Replaces the sidebar fallback gear with a bell-and-check icon, matching Mailspring's 16px line icons and inheriting the theme color.
-
-## Version 1.0.1
-
-Fixes startup failure (`Cannot find module 'react'`) when the plugin is installed outside Mailspring's application directory, including Flatpak profiles. React is now resolved relative to Mailspring's own module tree, using the same copy as its renderer.
+See [CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## Behavior
 
@@ -67,11 +64,11 @@ Fixes startup failure (`Cannot find module 'react'`) when the plugin is installe
 
 ## Compatibility and status
 
-Mailspring **1.14.0 or later is the intended baseline**. Automated integration tests execute the actual notification code from 1.14.0 and upstream commit `fd9ca589c314adc5be3707b29d69d5aac464b9ec` (2026-12-17), replacing desktop and database boundaries. This does **not** certify every release between them or actual desktop delivery on either OS.
+Mailspring **1.14.0 or later is the intended baseline**. Automated integration tests execute the actual notification code from 1.14.0 and upstream commit `fd9ca589c314adc5be3707b29d69d5aac464b9ec` (2026-12-17), replacing desktop and database boundaries. This does **not** certify every release between them or actual desktop delivery on all target operating systems.
 
 Mailspring has no public notification-filter API. This plugin wraps internal Notifier methods reversibly. A future Mailspring release, fork, or conflicting notification plugin may require an update. On a missing or unsupported API, the preferences tab displays **“Filtering is not active”** with an explanation. The “filter is installed” status indicates successful hook installation, not an end-to-end desktop delivery test.
 
-Version 1.0.1 was installed and checked in a running Mailspring 2.0.2 Flatpak on Linux: the plugin activated, its English settings tab rendered, and both connected accounts appeared as checkboxes. Actual incoming-mail banner/sound delivery and a live macOS run remain untested. The plugin does not require an MCP server.
+The plugin was installed and checked in a running Mailspring 2.0.2 Flatpak on Linux: the plugin activated, its English settings tab rendered, and both connected accounts appeared as checkboxes. Actual incoming-mail banner/sound delivery and live macOS/Windows runs remain untested. The plugin does not require an MCP server.
 
 ## Quick desktop check
 
