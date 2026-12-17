@@ -12,6 +12,20 @@ Designed for **Linux and macOS**, with no platform-specific executables, backgro
 
 ## Install
 
+### Recommended: install from Mailspring
+
+1. Download `account-notifications-1.0.2.zip` from the [latest release](https://github.com/deprim/mailspring-account-notifications/releases/latest).
+2. Extract the ZIP to a normal folder.
+3. In Mailspring, choose **Developer → Install Plugin** (if available in your version).
+4. Confirm Mailspring's trusted-plugin prompt, then select the extracted **`account-notifications` folder containing `package.json`**. Select the folder, not the ZIP or its parent directory.
+5. Mailspring copies the folder into the active profile's `packages` directory and activates the plugin. Open **Preferences → Account Notifications** and choose your accounts.
+
+When updating an already loaded copy, fully quit and restart Mailspring after installation so the new code is loaded. A restart is also a useful first step if the new tab does not appear.
+
+This directory-based installer was verified in the installed Mailspring 2.0.2 source (`installPackageManually` / `installPackageFromPath`). If your build does not expose the menu item, use the manual method below. For Flatpak, select an extracted folder accessible through its file chooser; if installation fails because of sandbox access, use the Flatpak profile path below.
+
+### Alternative: copy into the profile manually
+
 1. Extract `account-notifications-1.0.2.zip`. It contains a folder named `account-notifications`.
 2. Fully quit Mailspring, including its system tray / menu bar process.
 3. Copy that entire folder to your Mailspring `packages` directory. Create `packages` if it does not exist:
