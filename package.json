@@ -1,0 +1,25 @@
+{
+  "name": "account-notifications",
+  "displayName": "Account Notifications",
+  "version": "1.0.2",
+  "description": "Choose which Mailspring accounts can show new-mail desktop notifications and play sounds.",
+  "main": "./lib/main.js",
+  "license": "GPL-3.0-only",
+  "engines": {
+    "mailspring": ">=1.14.0"
+  },
+  "windowTypes": {
+    "default": true
+  },
+  "syncInit": true,
+  "isOptional": true,
+  "isDefault": true,
+  "isIdentityRequired": false,
+  "scripts": {
+    "test": "node test/run.js"
+  },
+  "devDependencies": {
+    "react": "16.14.0",
+    "react-test-renderer": "16.14.0"
+  }
+}
